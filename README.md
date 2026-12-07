@@ -4,6 +4,10 @@ DataLab Analytics final project. A machine-learning model that predicts whether 
 **drop out**, still be **enrolled**, or **graduate**, and a Streamlit web app that shows the prediction as
 probabilities and explains it.
 
+**Live app: https://juliet-dropout-predictor.streamlit.app**
+
+Author: Uzoeto Juliet
+
 ## Results
 - Best model: **XGBoost**, with test accuracy 75.1%, macro-F1 0.706 and ROC-AUC 0.886 (Dropout vs rest: 0.906)
 - Main dropout drivers: first-year units passed, tuition fees not up to date, no scholarship, age at enrolment
