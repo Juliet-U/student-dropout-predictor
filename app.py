@@ -134,9 +134,9 @@ def predict_page():
              "and explains which factors drove the prediction.")
 
     c1, c2, c3 = st.columns([1, 1, 2])
-    if c1.button("Load high-risk example", use_container_width=True):
+    if c1.button("Load high-risk example", width="stretch"):
         set_inputs(art["examples"]["High-risk example"]); st.rerun()
-    if c2.button("Load low-risk example", use_container_width=True):
+    if c2.button("Load low-risk example", width="stretch"):
         set_inputs(art["examples"]["Low-risk example"]); st.rerun()
     c3.caption("Examples are real students from the held-out test set.")
 
@@ -200,7 +200,7 @@ def predict_page():
                          format_func=lambda o: f"Unemployment {o[0]}% · Inflation {o[1]}% · GDP growth {o[2]}%")
             st.caption("These describe the student's enrolment cohort (year), not the student personally.")
 
-        submitted = st.form_submit_button("🔮 Predict", type="primary", use_container_width=True)
+        submitted = st.form_submit_button("🔮 Predict", type="primary", width="stretch")
 
     if submitted:
         values = {c: st.session_state[c] for c in RAW_COLS if c not in ECON_COLS}
@@ -256,7 +256,7 @@ def show_prediction(values):
             ax.text(left + p / 2, 0, f"{name}\n{p:.0%}", ha="center", va="center", color="white", fontweight="bold")
         left += p
     ax.set_xlim(0, 1); ax.axis("off")
-    st.pyplot(fig, use_container_width=True)
+    st.pyplot(fig, width="stretch")
     st.caption("Risk bands: High ≥ 50% · Moderate 30–50% · Low < 30% dropout probability. "
                "A 30% alert threshold catches about 80% of dropouts on the test set.")
 
@@ -280,7 +280,7 @@ def show_prediction(values):
     ax.set_xlabel("← lowers dropout risk          raises dropout risk →")
     ax.set_title("Top 10 factors for this prediction")
     plt.tight_layout()
-    st.pyplot(fig, use_container_width=True)
+    st.pyplot(fig, width="stretch")
 
     up = top[top.contribution > 0].head(3)
     down = top[top.contribution < 0].head(3)
@@ -334,9 +334,9 @@ def performance_page():
              "macro-F1 score. All results below are on the **unseen test set** (20% of students, never used for training).")
     st.subheader("Test-set metrics (all models)")
     st.dataframe(art["test_metrics"].style.format("{:.3f}").highlight_max(axis=0, color="#c6efce"),
-                 use_container_width=True)
+                 width="stretch")
     st.subheader("5-fold cross-validation (training set)")
-    st.dataframe(art["cv_metrics"], use_container_width=True)
+    st.dataframe(art["cv_metrics"], width="stretch")
 
     figures = [("15_confusion_matrices.png", "Confusion matrices"), ("16_roc_curves.png", "ROC curves (one-vs-rest)"),
                ("18_model_feature_importance.png", "Feature importance per model"),
@@ -345,7 +345,7 @@ def performance_page():
         path = os.path.join(FIG_DIR, file)
         if os.path.exists(path):
             st.subheader(title)
-            st.image(path, use_container_width=True)
+            st.image(path, width="stretch")
 
 
 # ================================================================= ABOUT PAGE

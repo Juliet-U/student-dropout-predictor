@@ -1,10 +1,11 @@
-# Exact versions used to train and save the model.
-# Keep these pinned so the online server can load model_artifacts/dropout_model.joblib.
-streamlit==1.51.0
-pandas==2.3.3
-numpy==2.3.5
+# scikit-learn and xgboost MUST match the versions used to train and save
+# model_artifacts/dropout_model.joblib. streamlit 1.68.0 supports Python 3.12-3.14.
+# Other packages can be any compatible version.
+streamlit==1.68.0
 scikit-learn==1.7.2
 xgboost==3.4.1
-shap==0.53.0
-matplotlib==3.10.6
-joblib==1.5.2
+pandas>=2.2,<3
+numpy>=2.0,<3
+shap>=0.45
+matplotlib>=3.8
+joblib>=1.3
